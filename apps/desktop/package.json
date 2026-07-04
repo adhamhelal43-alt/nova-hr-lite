@@ -1,0 +1,63 @@
+{
+  "name": "@nova-hr-lite/desktop",
+  "version": "1.0.0",
+  "private": true,
+  "description": "NOVA HR Lite Windows desktop wrapper for the hosted dashboard.",
+  "main": "main.js",
+  "author": "NOVA HR Lite",
+  "license": "UNLICENSED",
+  "scripts": {
+    "dev": "electron .",
+    "pack": "electron-builder --win --dir",
+    "build": "electron-builder --win"
+  },
+  "dependencies": {},
+  "devDependencies": {
+    "electron-builder": "^26.0.12",
+    "electron": "39.2.7"
+  },
+  "build": {
+    "appId": "com.novahrlite.desktop",
+    "productName": "NOVA HR Lite",
+    "copyright": "Copyright (c) 2026 NOVA HR Lite",
+    "directories": {
+      "output": "../../release/windows"
+    },
+    "files": [
+      "main.js",
+      "preload.js",
+      "renderer/**/*",
+      "package.json"
+    ],
+    "extraMetadata": {
+      "name": "nova-hr-lite-desktop"
+    },
+    "win": {
+      "target": [
+        {
+          "target": "nsis",
+          "arch": [
+            "x64"
+          ]
+        },
+        {
+          "target": "portable",
+          "arch": [
+            "x64"
+          ]
+        }
+      ],
+      "icon": "../../apps/mobile/assets/icon.png"
+    },
+    "nsis": {
+      "oneClick": false,
+      "perMachine": false,
+      "allowToChangeInstallationDirectory": true,
+      "deleteAppDataOnUninstall": false,
+      "artifactName": "NOVA-HR-Lite-Setup-${version}-${arch}.${ext}"
+    },
+    "portable": {
+      "artifactName": "NOVA-HR-Lite-Portable-${version}-${arch}.${ext}"
+    }
+  }
+}

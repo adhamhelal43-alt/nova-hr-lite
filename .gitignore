@@ -1,0 +1,55 @@
+# Dependencies
+node_modules/
+**/node_modules/
+
+# Environment files and local secrets
+.env
+.env.*
+**/.env
+**/.env.*
+!.env.example
+!**/.env.example
+
+# Next.js, Expo, and build outputs
+.next/
+**/.next/
+.expo/
+**/.expo/
+dist/
+**/dist/
+build/
+**/build/
+out/
+**/out/
+coverage/
+**/coverage/
+*.tsbuildinfo
+
+# Vercel and local caches
+.vercel/
+.npm-cache/
+.turbo/
+
+# Logs
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+.codex-*.log
+
+# Mobile signing credentials and generated store artifacts
+credentials.json
+**/credentials.json
+*.jks
+*.keystore
+*.p8
+*.p12
+*.key
+*.mobileprovision
+*.apk
+*.aab
+*.ipa
+
+# Generated desktop release artifacts
+release/windows/*
+!release/windows/README.md

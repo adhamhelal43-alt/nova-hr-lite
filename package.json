@@ -1,0 +1,51 @@
+{
+  "name": "nova-hr-lite",
+  "version": "1.0.0",
+  "private": true,
+  "workspaces": [
+    "apps/*",
+    "packages/*"
+  ],
+  "scripts": {
+    "dev": "npm run dev -w apps/dashboard",
+    "dev:mobile": "npm run start -w apps/mobile",
+    "dev:dashboard": "npm run dev -w apps/dashboard",
+    "dev:all:notes": "node -e \"console.log('Run local dev in separate terminals. Terminal 1: npm.cmd run dev:dashboard. Terminal 2: cd apps/mobile; $env:EXPO_PUBLIC_API_URL=\\\"http://YOUR-LAN-IP:3000/api\\\"; npm.cmd run dev.')\"",
+    "desktop:dev": "npm run dev -w apps/desktop",
+    "desktop:build": "npm run build -w apps/desktop",
+    "desktop:pack": "npm run pack -w apps/desktop",
+    "build": "npm run build -w apps/dashboard",
+    "lint": "npm run lint --workspaces --if-present",
+    "typecheck": "npm run typecheck --workspaces --if-present",
+    "test": "npm run test --workspaces --if-present",
+    "mobile:export:android": "npm run export:android -w apps/mobile",
+    "mobile:export:ios": "npm run export:ios -w apps/mobile",
+    "mobile:eas:config:android": "npm run eas:config:android -w apps/mobile",
+    "mobile:eas:config:ios": "npm run eas:config:ios -w apps/mobile",
+    "mobile:build:android:preview": "npm run build:android:preview -w apps/mobile",
+    "mobile:build:android:production": "npm run build:android:production -w apps/mobile",
+    "mobile:build:ios:production": "npm run build:ios:production -w apps/mobile",
+    "mobile:submit:android": "npm run submit:android -w apps/mobile",
+    "mobile:submit:ios": "npm run submit:ios -w apps/mobile",
+    "prisma:generate": "prisma generate",
+    "prisma:validate": "prisma validate",
+    "prisma:migrate": "prisma migrate dev",
+    "prisma:migrate:deploy": "prisma migrate deploy",
+    "db:push": "prisma db push",
+    "db:setup:local": "npm run db:push && npm run db:seed",
+    "db:seed": "tsx prisma/seed.ts"
+  },
+  "dependencies": {
+    "@prisma/client": "^6.19.0",
+    "bcryptjs": "^3.0.2"
+  },
+  "devDependencies": {
+    "@types/node": "^24.10.0",
+    "eslint": "^9.30.0",
+    "prettier": "^3.6.2",
+    "prisma": "^6.19.0",
+    "react-native": "^0.85.3",
+    "tsx": "^4.20.6",
+    "typescript": "~5.9.0"
+  }
+}
