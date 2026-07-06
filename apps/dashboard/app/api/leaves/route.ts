@@ -1,5 +1,6 @@
 import { NextRequest } from "next/server";
 import { leaveRequestSchema } from "@nova-hr-lite/shared";
+import type { LeaveRequest } from "@nova-hr-lite/shared";
 import { fail, ok, parseJsonError } from "@/lib/api";
 import { createLeaveRequest, getLeaveRequests, getRepositoryErrorStatus } from "@/lib/data";
 import { requireRole } from "@/lib/rbac";
@@ -12,7 +13,7 @@ export async function GET(request: NextRequest) {
     if (!auth.user.employeeId) {
       return fail("Your user is not linked to an employee profile.", 400);
     }
-    return ok(requests.filter((item) => item.employeeId === auth.user.employeeId));
+    return ok(requests.filter((item: LeaveRequest) => item.employeeId === auth.user.employeeId));
   }
   return ok(requests);
 }
